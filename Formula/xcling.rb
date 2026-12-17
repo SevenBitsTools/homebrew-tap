@@ -2,8 +2,8 @@ class Xcling < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
   homepage "https://github.com/AbdulelahHajjar/xcling"
   url "https://github.com/AbdulelahHajjar/xcling.git",
-      revision: "22733da854e4217ba55d7a0d38b6713454da578f"
-  version "0.0.0-preview.4"
+      revision: "e70dee1546ccb09927741b907fe26c8855c8047f"
+  version "0.0.0-preview.5"
   license "MIT"
 
   depends_on macos: :tahoe
@@ -20,8 +20,9 @@ class Xcling < Formula
   def caveats
     <<~EOS
       Enable external agents in Xcode > Settings > Intelligence.
-      Open a project and run #{opt_bin}/xcling check.
-      Configure your MCP client to run #{opt_bin}/xcling serve.
+      Run xcling setup to connect Claude Code or Codex and review optional features.
+      Run xcling doctor to inspect settings, then xcling check with a project open.
+      For other MCP clients, run #{opt_bin}/xcling serve.
       Optional automatic approval: xcling attach-approver
       To disable it before removal: xcling detach-approver
     EOS
@@ -32,6 +33,9 @@ class Xcling < Formula
     system "/usr/bin/codesign", "--verify", "--strict", '-R=identifier "com.hajjar.xcling"', bin/"xcling"
     system "/usr/bin/codesign", "--verify", "--strict", '-R=identifier "com.hajjar.xcling.approver"',
            libexec/"xcling-approver"
+    assert_match "doctor", shell_output("#{bin}/xcling -h")
+    assert_match "connect claude", shell_output("#{bin}/xcling help")
+    assert_match "interactive terminal", shell_output("#{bin}/xcling setup </dev/null 2>&1", 1)
     assert_match "attach-approver", shell_output("#{bin}/xcling --help")
     assert_match "detach-approver", shell_output("#{bin}/xcling --help")
     refute_path_exists testpath/"Library/LaunchAgents/com.hajjar.xcling.approver.plist"

@@ -10,11 +10,17 @@ While the repositories are private, Git must have HTTPS read access to both
 
 ```sh
 brew install sevenjars/tap/xcling
+xcling setup
 ```
 
 Review the formula if Homebrew requests trust. Only `xcling` is placed on PATH.
 Installation leaves Keychain, Accessibility and background services alone.
-You can approve requests manually in Xcode.
+The optional setup wizard can add or switch a Claude Code or Codex connection in
+user settings, enable automatic approval or have sessions take turns. Review
+changes before applying them. You can keep manual approval and parallel sessions.
+
+Run `xcling doctor` to inspect settings and `xcling -h` to see all commands.
+For a single client, use `xcling connect claude` or `xcling connect codex`.
 
 ### Optional automatic approval
 
@@ -33,7 +39,7 @@ using that executable**. See [what it approves](https://github.com/AbdulelahHajj
 Enable external agents in Xcode → Settings → Intelligence. Focus a project
 and run `xcling check`. A live workspace reply confirms that Xcode answered.
 Use `xcling approver-status` to check an attached helper independently.
-To let one agent use Xcode at a time, run `xcling setup --lease`.
+To let one session use Xcode at a time, run `xcling setup --lease`.
 
 For [Claude Code or Codex](https://github.com/AbdulelahHajjar/xcling#connect-a-client),
 use the stable executable path Homebrew printed and pass `serve` as the argument.
@@ -67,5 +73,5 @@ brew audit --strict --formula sevenjars/tap/xcling
 brew test sevenjars/tap/xcling
 ```
 
-The test verifies both signatures, the CLI commands and an isolated lease. It does
+The test verifies both signatures, help, noninteractive setup and an isolated lease. It does
 not open Xcode or change the current user's approval service.
