@@ -1,4 +1,4 @@
-# SevenJars Homebrew tap
+# SevenBits Homebrew tap
 
 [Xcling](https://github.com/AbdulelahHajjar/xcling) keeps coding agents connected to Xcode across project switches and restarts.
 
@@ -6,10 +6,10 @@
 
 This preview requires macOS 26 or later and the full Xcode 26.3 or later.
 While the repositories are private, Git must have HTTPS read access to both
-`sevenjars/homebrew-tap` and `AbdulelahHajjar/xcling`.
+`SevenBitsTools/homebrew-tap` and `AbdulelahHajjar/xcling`.
 
 ```sh
-brew install sevenjars/tap/xcling
+brew install sevenbitstools/tap/xcling
 xcling setup
 ```
 
@@ -44,12 +44,12 @@ To let one session use Xcode at a time, run `xcling setup --lease`.
 For [Claude Code or Codex](https://github.com/AbdulelahHajjar/xcling#connect-a-client),
 use the stable executable path Homebrew printed and pass `serve` as the argument.
 If `command -v xcling` selects a different installation, find the Homebrew
-path with `echo "$(brew --prefix sevenjars/tap/xcling)/bin/xcling"`.
+path with `echo "$(brew --prefix sevenbitstools/tap/xcling)/bin/xcling"`.
 
 ## Update or remove
 
 ```sh
-brew upgrade sevenjars/tap/xcling
+brew upgrade sevenbitstools/tap/xcling
 ```
 
 New connections use the upgraded CLI. Existing connections keep their current
@@ -57,7 +57,7 @@ process. Ordinary CLI upgrades leave the signed helper running. When an update
 requires a new helper, review the release and run `xcling attach-approver`.
 
 If you attached the helper, run `xcling detach-approver` before
-`brew uninstall sevenjars/tap/xcling`. A plain uninstall can leave the user
+`brew uninstall sevenbitstools/tap/xcling`. A plain uninstall can leave the user
 service registered. Reinstall and detach to remove it. Revoke Accessibility
 separately. Your settings, signing key and any source install are preserved.
 
@@ -68,9 +68,9 @@ updating it, bump the preview version and pin the new full commit ID.
 Run these checks from a checkout of the tap that Homebrew is using.
 
 ```sh
-brew style --formula sevenjars/tap/xcling
-brew audit --strict --formula sevenjars/tap/xcling
-brew test sevenjars/tap/xcling
+brew style --formula sevenbitstools/tap/xcling
+brew audit --strict --formula sevenbitstools/tap/xcling
+brew test sevenbitstools/tap/xcling
 ```
 
 The test verifies both signatures, help, noninteractive setup and an isolated lease. It does
