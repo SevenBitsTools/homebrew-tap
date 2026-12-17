@@ -2,8 +2,8 @@ class Xcling < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
   homepage "https://github.com/AbdulelahHajjar/xcling"
   url "https://github.com/AbdulelahHajjar/xcling.git",
-      revision: "e70dee1546ccb09927741b907fe26c8855c8047f"
-  version "0.0.0-preview.5"
+      revision: "b4d48a68156cb352937c0df69cb2152927a762e0"
+  version "0.0.0-preview.6"
   license "MIT"
 
   depends_on macos: :tahoe
