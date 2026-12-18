@@ -1,77 +1,58 @@
-# SevenBits Homebrew tap
+# 🍺 SevenBits Homebrew tap
 
-[XCTower](https://github.com/AbdulelahHajjar/xctower-mcp) keeps coding agents connected to Xcode across project switches and restarts.
+Install and update SevenBits command-line tools with [Homebrew](https://brew.sh).
 
-## Install XCTower
+[Browse formulas](Formula) · [Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 
-This preview requires macOS 26 or later and the full Xcode 26.3 or later.
-While the repositories are private, Git must have HTTPS read access to both
-`SevenBitsTools/homebrew-tap` and `AbdulelahHajjar/xctower-mcp`.
+## 📦 Available tools
+
+- **[XCTower](https://github.com/AbdulelahHajjar/xctower-mcp)** keeps coding agents connected
+  to Xcode across restarts and project switches. Requires macOS 26+ and Xcode 26.3+.
+  [Review the formula](Formula/xctower.rb).
+
+## Install a tool
+
+Homebrew adds the tap when you use the full package name. Review the formula first.
+These commands build XCTower from source and show its help.
 
 ```sh
 brew install sevenbitstools/tap/xctower
-xctower setup
+xctower -h
 ```
 
-Review the formula if Homebrew requests trust. Only `xctower` is placed on PATH.
-Installation leaves Keychain, Accessibility and background services alone.
-The optional setup wizard can add or switch a Claude Code or Codex connection in
-user settings, enable automatic approval or have sessions take turns. Review
-changes before applying them. You can keep manual approval and parallel sessions.
+Look for `setup` and `doctor` in the command list. Installation leaves your agent settings
+and macOS permissions alone.
 
-Run `xctower doctor` to inspect settings and `xctower -h` to see all commands.
-For a single client, use `xctower connect claude` or `xctower connect codex`.
+<details>
+<summary>Set up XCTower for Claude Code or Codex</summary>
 
-### Optional automatic approval
+1. Enable external agents in **Xcode → Settings → Intelligence**.
+2. Run `xctower setup` to [connect your agents](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/clients.md).
+   Reconnect the clients you changed.
+3. Run `xctower doctor`. Open a project in Xcode, then run `xctower check`.
+   Verify the request before clicking **Allow**. Look for `connected`.
 
-```sh
-xctower attach-approver
-```
+Manual approval and parallel sessions are the defaults.
+[Auto Approve](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/xcode-trust.md)
+requires Accessibility and starts a helper at login.
 
-This signs a copy of the bundled helper locally and registers it for your
-account. Follow the Keychain prompt if one appears. Grant Accessibility to
-`xctower-approver` in System Settings → Privacy & Security. The helper
-trusts the selected installation, its future updates and **every client
-using that executable**. See [what it approves](https://github.com/AbdulelahHajjar/xctower-mcp#automatic-approval).
+</details>
 
-### Connect
+## 🔄 Manage your tools
 
-Enable external agents in Xcode → Settings → Intelligence. Focus a project
-and run `xctower check`. A live workspace reply confirms that Xcode answered.
-Use `xctower approver-status` to check an attached helper independently.
-To let one session use Xcode at a time, run `xctower setup --lease`.
+Replace `TOOL` with a formula name such as `xctower`.
 
-For [Claude Code or Codex](https://github.com/AbdulelahHajjar/xctower-mcp#connect-a-client),
-use the stable executable path Homebrew printed and pass `serve` as the argument.
-If `command -v xctower` selects a different installation, find the Homebrew
-path with `echo "$(brew --prefix sevenbitstools/tap/xctower)/bin/xctower"`.
+- **Browse** · `brew tap-info sevenbitstools/tap`
+- **Inspect** · `brew info sevenbitstools/tap/TOOL`
+- **Upgrade** · `brew upgrade sevenbitstools/tap/TOOL`
+- **Uninstall** · `brew uninstall sevenbitstools/tap/TOOL`
 
-## Update or remove
+**Using XCTower?** Reconnect clients after upgrading. If you enabled Auto Approve,
+run `xctower detach-approver` before uninstalling and revoke Accessibility separately.
+[See upgrade and removal steps](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/xcode-trust.md#update-or-remove-the-helper).
 
-```sh
-brew upgrade sevenbitstools/tap/xctower
-```
+Once you’ve removed all tools from this tap, run `brew untap sevenbitstools/tap` to remove it.
 
-New connections use the upgraded CLI. Existing connections keep their current
-process. Ordinary CLI upgrades leave the signed helper running. When an update
-requires a new helper, review the release and run `xctower attach-approver`.
+## License
 
-If you attached the helper, run `xctower detach-approver` before
-`brew uninstall sevenbitstools/tap/xctower`. A plain uninstall can leave the user
-service registered. Reinstall and detach to remove it. Revoke Accessibility
-separately. Your settings, signing key and any source install are preserved.
-
-## Maintaining the preview
-
-The formula pins a Git commit until a public release is available. When
-updating it, bump the preview version and pin the new full commit ID.
-Run these checks from a checkout of the tap that Homebrew is using.
-
-```sh
-brew style --formula sevenbitstools/tap/xctower
-brew audit --strict --formula sevenbitstools/tap/xctower
-brew test sevenbitstools/tap/xctower
-```
-
-The test verifies both signatures, help, noninteractive setup and an isolated lease. It does
-not open Xcode or change the current user's approval service.
+[MIT](LICENSE) covers the tap. Each tool has its own license.

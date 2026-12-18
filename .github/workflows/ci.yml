@@ -1,0 +1,27 @@
+name: Homebrew
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Tap the checked-out revision
+        run: brew tap sevenbitstools/tap "$GITHUB_WORKSPACE"
+      - name: Build and test each formula
+        run: |
+          for file in Formula/*.rb; do
+            formula="sevenbitstools/tap/$(basename "$file" .rb)"
+            brew install "$formula"
+            brew style --formula "$formula"
+            brew audit --strict --formula "$formula"
+            brew test "$formula"
+          done
