@@ -47,9 +47,12 @@ Replace `TOOL` with a formula name such as `xctower`.
 - **Upgrade** · `brew upgrade sevenbitstools/tap/TOOL`
 - **Uninstall** · `brew uninstall sevenbitstools/tap/TOOL`
 
-**Using XCTower?** Reconnect clients after upgrading. If you enabled Auto Approve,
-run `xctower detach-approver` before uninstalling and revoke Accessibility separately.
-[See upgrade and removal steps](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/xcode-trust.md#update-or-remove-the-helper).
+**Using XCTower?** Run `xctower doctor` after upgrading. If Auto Approve needs an update,
+[review the helper](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/xcode-trust.md#update-or-remove-the-helper)
+and run `xctower attach-approver`. Reconnect your clients.
+
+Before uninstalling XCTower with Auto Approve enabled, run `xctower detach-approver`
+and revoke Accessibility separately.
 
 Once you’ve removed all tools from this tap, run `brew untap sevenbitstools/tap` to remove it.
 

@@ -2,8 +2,8 @@ class Xctower < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
   homepage "https://github.com/AbdulelahHajjar/xctower-mcp"
   url "https://github.com/AbdulelahHajjar/xctower-mcp.git",
-      revision: "05d443405a3479226f99a8629c63b1f075f5e192"
-  version "0.1.0"
+      revision: "851d257c7e72401ece865e92e9fdaf8dfa86d866"
+  version "0.1.1"
   license "MIT"
 
   depends_on macos: :tahoe
@@ -23,7 +23,7 @@ class Xctower < Formula
       Run xctower setup to connect Claude Code or Codex and review optional features.
       Run xctower doctor to inspect settings, then xctower check with a project open.
       For other MCP clients, run #{opt_bin}/xctower serve.
-      Optional automatic approval: xctower attach-approver
+      To enable Auto Approve or update its helper, review the changes and run xctower attach-approver.
       To disable it before removal: xctower detach-approver
     EOS
   end
@@ -34,6 +34,7 @@ class Xctower < Formula
            bin/"xctower"
     system "/usr/bin/codesign", "--verify", "--strict", '-R=identifier "io.github.sevenbitstools.xctower.approver"',
            libexec/"xctower-approver"
+    assert_equal "4", shell_output("#{libexec}/xctower-approver revision").strip
     assert_match "doctor", shell_output("#{bin}/xctower -h")
     assert_match "connect claude", shell_output("#{bin}/xctower help")
     assert_match "interactive terminal", shell_output("#{bin}/xctower setup </dev/null 2>&1", 1)
