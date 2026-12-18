@@ -2,8 +2,8 @@ class Xctower < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
   homepage "https://github.com/AbdulelahHajjar/xctower-mcp"
   url "https://github.com/AbdulelahHajjar/xctower-mcp.git",
-      revision: "851d257c7e72401ece865e92e9fdaf8dfa86d866"
-  version "0.1.1"
+      revision: "4b519f2a205ad68fa3554efe2ec2af18ac689b6d"
+  version "0.1.2"
   license "MIT"
 
   depends_on macos: :tahoe
@@ -21,9 +21,11 @@ class Xctower < Formula
     <<~EOS
       Enable external agents in Xcode > Settings > Intelligence.
       Run xctower setup to connect Claude Code or Codex and review optional features.
-      Run xctower doctor to inspect settings, then xctower check with a project open.
+      Run xctower doctor to check prerequisites and local settings.
+      For a live check, open a project and ask your agent to call XcodeListWindows.
       For other MCP clients, run #{opt_bin}/xctower serve.
       To enable Auto Approve or update its helper, review the changes and run xctower attach-approver.
+      Run xctower approver-status to check the helper and Accessibility.
       To disable it before removal: xctower detach-approver
     EOS
   end
@@ -36,10 +38,13 @@ class Xctower < Formula
            libexec/"xctower-approver"
     assert_equal "4", shell_output("#{libexec}/xctower-approver revision").strip
     assert_match "doctor", shell_output("#{bin}/xctower -h")
-    assert_match "connect claude", shell_output("#{bin}/xctower help")
+    assert_match "Configure agents", shell_output("#{bin}/xctower help")
     assert_match "interactive terminal", shell_output("#{bin}/xctower setup </dev/null 2>&1", 1)
-    assert_match "attach-approver", shell_output("#{bin}/xctower --help")
-    assert_match "detach-approver", shell_output("#{bin}/xctower --help")
+    help = shell_output("#{bin}/xctower --help")
+    assert_match "attach-approver", help
+    assert_match "detach-approver", help
+    assert_match "approver-status", help
+    assert_match "prompt-cleared", help
     refute_path_exists testpath/"Library/LaunchAgents/io.github.sevenbitstools.xctower.approver.plist"
     refute_path_exists testpath/".xctower/signing-identity"
     system bin/"xctower", "setup", "--lease"

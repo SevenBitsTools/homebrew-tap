@@ -26,15 +26,18 @@ and macOS permissions alone.
 <details>
 <summary>Set up XCTower for Claude Code or Codex</summary>
 
-1. Enable external agents in **Xcode → Settings → Intelligence**.
+1. In **Xcode → Settings → Intelligence → Model Context Protocol**, set
+   **Allow External Agents to Use Xcode Tools** to **While Xcode is Open** or **Always**.
 2. Run `xctower setup` to [connect your agents](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/clients.md).
    Reconnect the clients you changed.
-3. Run `xctower doctor`. Open a project in Xcode, then run `xctower check`.
-   Verify the request before clicking **Allow**. Look for `connected`.
+3. Run `xctower doctor` to check prerequisites and local settings. Xcode can be closed.
+4. Open a project in Xcode and ask your agent to call `XcodeListWindows`.
+   Verify any request before clicking **Allow**. Confirm the project path in the reply.
 
 Manual approval and parallel sessions are the defaults.
 [Auto Approve](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/xcode-trust.md)
-requires Accessibility and starts a helper at login.
+requires Accessibility and starts a helper at login. Run `xctower approver-status`
+to check the helper and its Accessibility access.
 
 </details>
 
@@ -47,7 +50,8 @@ Replace `TOOL` with a formula name such as `xctower`.
 - **Upgrade** · `brew upgrade sevenbitstools/tap/TOOL`
 - **Uninstall** · `brew uninstall sevenbitstools/tap/TOOL`
 
-**Using XCTower?** Run `xctower doctor` after upgrading. If Auto Approve needs an update,
+**Using XCTower?** Run `xctower doctor` after upgrading. If you use Auto Approve,
+run `xctower approver-status` too. If the helper needs an update,
 [review the helper](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/xcode-trust.md#update-or-remove-the-helper)
 and run `xctower attach-approver`. Reconnect your clients.
 
