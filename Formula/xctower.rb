@@ -1,9 +1,9 @@
 class Xctower < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
-  homepage "https://github.com/SevenBitsTools/xctower-mcp"
-  url "https://github.com/SevenBitsTools/xctower-mcp.git",
-      revision: "301d06e81ab36aef03685a034ffe04cbc033a9f2"
-  version "0.0.0-preview.7"
+  homepage "https://github.com/AbdulelahHajjar/xctower-mcp"
+  url "https://github.com/AbdulelahHajjar/xctower-mcp.git",
+      revision: "c7fad3bd64d1bc9b45907fc62041ea8923c3ca56"
+  version "0.0.0-preview.8"
   license "MIT"
 
   depends_on macos: :tahoe

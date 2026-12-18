@@ -1,12 +1,12 @@
 # SevenBits Homebrew tap
 
-[XCTower](https://github.com/SevenBitsTools/xctower-mcp) keeps coding agents connected to Xcode across project switches and restarts.
+[XCTower](https://github.com/AbdulelahHajjar/xctower-mcp) keeps coding agents connected to Xcode across project switches and restarts.
 
 ## Install XCTower
 
 This preview requires macOS 26 or later and the full Xcode 26.3 or later.
 While the repositories are private, Git must have HTTPS read access to both
-`SevenBitsTools/homebrew-tap` and `SevenBitsTools/xctower-mcp`.
+`SevenBitsTools/homebrew-tap` and `AbdulelahHajjar/xctower-mcp`.
 
 ```sh
 brew install sevenbitstools/tap/xctower
@@ -32,7 +32,7 @@ This signs a copy of the bundled helper locally and registers it for your
 account. Follow the Keychain prompt if one appears. Grant Accessibility to
 `xctower-approver` in System Settings → Privacy & Security. The helper
 trusts the selected installation, its future updates and **every client
-using that executable**. See [what it approves](https://github.com/SevenBitsTools/xctower-mcp#automatic-approval).
+using that executable**. See [what it approves](https://github.com/AbdulelahHajjar/xctower-mcp#automatic-approval).
 
 ### Connect
 
@@ -41,7 +41,7 @@ and run `xctower check`. A live workspace reply confirms that Xcode answered.
 Use `xctower approver-status` to check an attached helper independently.
 To let one session use Xcode at a time, run `xctower setup --lease`.
 
-For [Claude Code or Codex](https://github.com/SevenBitsTools/xctower-mcp#connect-a-client),
+For [Claude Code or Codex](https://github.com/AbdulelahHajjar/xctower-mcp#connect-a-client),
 use the stable executable path Homebrew printed and pass `serve` as the argument.
 If `command -v xctower` selects a different installation, find the Homebrew
 path with `echo "$(brew --prefix sevenbitstools/tap/xctower)/bin/xctower"`.
