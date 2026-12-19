@@ -2,8 +2,8 @@ class Xctower < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
   homepage "https://github.com/AbdulelahHajjar/xctower-mcp-proxy"
   url "https://github.com/AbdulelahHajjar/xctower-mcp-proxy.git",
-      revision: "4b519f2a205ad68fa3554efe2ec2af18ac689b6d"
-  version "0.1.2"
+      revision: "395d60d15624cda3c0ca5973a3607fdbd9e820a5"
+  version "0.1.3"
   license "MIT"
 
   depends_on macos: :tahoe
@@ -36,7 +36,7 @@ class Xctower < Formula
            bin/"xctower"
     system "/usr/bin/codesign", "--verify", "--strict", '-R=identifier "io.github.sevenbitstools.xctower.approver"',
            libexec/"xctower-approver"
-    assert_equal "4", shell_output("#{libexec}/xctower-approver revision").strip
+    assert_equal "5", shell_output("#{libexec}/xctower-approver revision").strip
     assert_match "doctor", shell_output("#{bin}/xctower -h")
     assert_match "Configure agents", shell_output("#{bin}/xctower help")
     assert_match "interactive terminal", shell_output("#{bin}/xctower setup </dev/null 2>&1", 1)
