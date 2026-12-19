@@ -11,4 +11,4 @@ Keep the details out of public issues.
 If you suspect a package was altered, stop using it and avoid reinstalling it until you
 can verify its source. For a problem in the tool itself, use its upstream security policy.
 
-[XCTower security policy](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/SECURITY.md) · [Back to the tap](README.md)
+[XCTower security policy](https://github.com/AbdulelahHajjar/xctower-mcp-proxy/blob/main/SECURITY.md) · [Back to the tap](README.md)

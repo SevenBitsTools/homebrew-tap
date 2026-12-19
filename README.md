@@ -6,7 +6,7 @@ Install and update SevenBits command-line tools with [Homebrew](https://brew.sh)
 
 ## 📦 Available tools
 
-- **[XCTower](https://github.com/AbdulelahHajjar/xctower-mcp)** keeps coding agents connected
+- **[XCTower](https://github.com/AbdulelahHajjar/xctower-mcp-proxy)** keeps coding agents connected
   to Xcode across restarts and project switches. Requires macOS 26+ and Xcode 26.3+.
   [Review the formula](Formula/xctower.rb).
 
@@ -28,14 +28,14 @@ and macOS permissions alone.
 
 1. In **Xcode → Settings → Intelligence → Model Context Protocol**, set
    **Allow External Agents to Use Xcode Tools** to **While Xcode is Open** or **Always**.
-2. Run `xctower setup` to [connect your agents](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/clients.md).
+2. Run `xctower setup` to [connect your agents](https://github.com/AbdulelahHajjar/xctower-mcp-proxy/blob/main/docs/clients.md).
    Reconnect the clients you changed.
 3. Run `xctower doctor` to check prerequisites and local settings. Xcode can be closed.
 4. Open a project in Xcode and ask your agent to call `XcodeListWindows`.
    Verify any request before clicking **Allow**. Confirm the project path in the reply.
 
 Manual approval and parallel sessions are the defaults.
-[Auto Approve](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/xcode-trust.md)
+[Auto Approve](https://github.com/AbdulelahHajjar/xctower-mcp-proxy/blob/main/docs/xcode-trust.md)
 requires Accessibility and starts a helper at login. Run `xctower approver-status`
 to check the helper and its Accessibility access.
 
@@ -52,7 +52,7 @@ Replace `TOOL` with a formula name such as `xctower`.
 
 **Using XCTower?** Run `xctower doctor` after upgrading. If you use Auto Approve,
 run `xctower approver-status` too. If the helper needs an update,
-[review the helper](https://github.com/AbdulelahHajjar/xctower-mcp/blob/main/docs/xcode-trust.md#update-or-remove-the-helper)
+[review the helper](https://github.com/AbdulelahHajjar/xctower-mcp-proxy/blob/main/docs/xcode-trust.md#update-or-remove-the-helper)
 and run `xctower attach-approver`. Reconnect your clients.
 
 Before uninstalling XCTower with Auto Approve enabled, run `xctower detach-approver`
