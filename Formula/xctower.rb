@@ -2,8 +2,8 @@ class Xctower < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
   homepage "https://github.com/AbdulelahHajjar/xctower-mcp-proxy"
   url "https://github.com/AbdulelahHajjar/xctower-mcp-proxy.git",
-      revision: "04b3ded1f40c6c472455f7b781e34b7c3c26ee64"
-  version "0.1.4"
+      revision: "e4101ded6dccd744f1a8cc7c676188eac60a49cd"
+  version "0.1.5"
   license "MIT"
 
   # Swift Build can invoke Clang without the Ruby environment Homebrew's compiler shim needs.
@@ -39,7 +39,7 @@ class Xctower < Formula
            bin/"xctower"
     system "/usr/bin/codesign", "--verify", "--strict", '-R=identifier "io.github.sevenbitstools.xctower.approver"',
            libexec/"xctower-approver"
-    assert_equal "5", shell_output("#{libexec}/xctower-approver revision").strip
+    assert_equal "6", shell_output("#{libexec}/xctower-approver revision").strip
     assert_match "doctor", shell_output("#{bin}/xctower -h")
     assert_match "Configure agents", shell_output("#{bin}/xctower help")
     assert_match "interactive terminal", shell_output("#{bin}/xctower setup </dev/null 2>&1", 1)
