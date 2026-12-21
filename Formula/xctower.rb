@@ -2,8 +2,8 @@ class Xctower < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
   homepage "https://github.com/AbdulelahHajjar/xctower-mcp-proxy"
   url "https://github.com/AbdulelahHajjar/xctower-mcp-proxy.git",
-      revision: "ec0f56dfa147d4a9920ad69cf920455046399a96"
-  version "0.1.6"
+      revision: "2e408c2ec1f60ee798c964d7eb749dcd54dc50f6"
+  version "0.1.7"
   license "MIT"
 
   # Swift Build can invoke Clang without the Ruby environment Homebrew's compiler shim needs.
@@ -39,7 +39,7 @@ class Xctower < Formula
            bin/"xctower"
     system "/usr/bin/codesign", "--verify", "--strict", '-R=identifier "io.github.sevenbitstools.xctower.approver"',
            libexec/"xctower-approver"
-    assert_equal "6", shell_output("#{libexec}/xctower-approver revision").strip
+    assert_equal "7", shell_output("#{libexec}/xctower-approver revision").strip
     assert_match "doctor", shell_output("#{bin}/xctower -h")
     assert_match "Configure agents", shell_output("#{bin}/xctower help")
     assert_match "interactive terminal", shell_output("#{bin}/xctower setup </dev/null 2>&1", 1)
@@ -47,7 +47,7 @@ class Xctower < Formula
     assert_match "attach-approver", help
     assert_match "detach-approver", help
     assert_match "approver-status", help
-    assert_match "prompt-cleared", help
+    refute_match "prompt-cleared", help
     refute_path_exists testpath/"Library/LaunchAgents/io.github.sevenbitstools.xctower.approver.plist"
     refute_path_exists testpath/".xctower/signing-identity"
     system bin/"xctower", "setup", "--lease"
