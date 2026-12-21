@@ -2,8 +2,8 @@ class Xctower < Formula
   desc "Keep coding agents connected to Xcode across project switches and restarts"
   homepage "https://github.com/AbdulelahHajjar/xctower-mcp-proxy"
   url "https://github.com/AbdulelahHajjar/xctower-mcp-proxy.git",
-      revision: "e4101ded6dccd744f1a8cc7c676188eac60a49cd"
-  version "0.1.5"
+      revision: "ec0f56dfa147d4a9920ad69cf920455046399a96"
+  version "0.1.6"
   license "MIT"
 
   # Swift Build can invoke Clang without the Ruby environment Homebrew's compiler shim needs.
